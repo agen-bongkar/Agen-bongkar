@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Toko Bongkar Online - Chat Langsung dengan Owner</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+        
+        /* Navbar */
+        .navbar {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 1rem 5%;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.1);
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            backdrop-filter: blur(10px);
+        }
+        
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+        
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+        
+        .nav-links a {
+            color: #333;
+            text-decoration: none;
+            margin-left: 2rem;
+            font-weight: 500;
+            transition: color 0.3s;
+        }
+        
+        .nav-links a:hover {
+            color: #667eea;
+        }
+        
+        /* Main Content */
+        .container {
+            max-width: 1200px;
+            margin: 100px auto 50px;
+            padding: 0 5%;
+            flex: 1;
+        }
+        
+        /* Hero Section */
+        .hero {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem;
+            box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+            margin-bottom: 3rem;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .hero p {
+            font-size: 1.2rem;
+            color: #666;
+            margin-bottom: 2rem;
+        }
+        
+        .chat-now-btn {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            border: none;
+            padding: 1rem 3rem;
+            font-size: 1.2rem;
+            border-radius: 50px;
+            cursor: pointer;
+            transition: transform 0.3s, box-shadow 0.3s;
+            animation: pulse 2s infinite;
+        }
+        
+        .chat-now-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 15px rgba(102, 126, 234, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0);
+            }
+        }
+        
+        /* Features */
+        .features {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 3rem;
+        }
+        
+        .feature-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .feature-card:hover {
+            transform: translateY(-10px);
+        }
+        
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+        }
+        
+        .feature-card p {
+            color: #666;
+        }
+        
+        /* Contact Info */
+        .contact-info {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            margin-top: 3rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+        
+        .contact-info h2 {
+            color: #333;
+            margin-bottom: 1.5rem;
+            text-align: center;
+        }
+        
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 1.5rem;
+        }
+        
+        .info-item {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            color: #666;
+        }
+        
+        .info-icon {
+            font-size: 1.5rem;
+        }
+        
+        /* Footer */
+        .footer {
+            background: rgba(255, 255, 255, 0.95);
+            padding: 2rem 5%;
+            text-align: center;
+            color: #666;
+            margin-top: auto;
+        }
+        
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .nav-links {
+                display: none;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .hero p {
+                font-size: 1rem;
+            }
+            
+            .chat-now-btn {
+                padding: 0.8rem 2rem;
+                font-size: 1rem;
+            }
+        }
+    </style>
+    
+    <!-- Tawk.to Script - Langsung pakai Property ID yang Bosku kasih -->
+    <!--Start of tawk.to Script-->
+    <script type="text/javascript">
+    var Tawk_API = Tawk_API || {}, Tawk_LoadStart = new Date();
+    (function() {
+        var s1 = document.createElement("script"), s0 = document.getElementsByTagName("script")[0];
+        s1.async = true;
+        s1.src = 'https://embed.tawk.to/69a9ec73751b031c372cd8db/default';
+        s1.charset = 'UTF-8';
+        s1.setAttribute('crossorigin', '*');
+        s0.parentNode.insertBefore(s1, s0);
+    })();
+    </script>
+    <!--End of tawk.to Script-->
+    
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="logo">Toko Bongkar Online</div>
+            <div class="nav-links">
+                <a href="#home">Home</a>
+                <a href="#produk">Produk</a>
+                <a href="#tentang">Tentang</a>
+                <a href="#kontak">Kontak</a>
+            </div>
+        </div>
+    </nav>
+    
+    <!-- Main Content -->
+    <div class="container">
+        <!-- Hero Section -->
+        <div class="hero" id="home">
+            <h1>Selamat Datang di Toko Bongkar Online</h1>
+            <p>Website resmi kami. Langsung chat owner untuk pertanyaan, order, atau kerjasama!</p>
+            <button class="chat-now-btn" onclick="Tawk_API?.toggle()">
+                💬 Chat Langsung dengan Owner
+            </button>
+            <p style="margin-top: 1rem; font-size: 0.9rem; color: #999;">
+                Klik tombol di atas atau widget chat di pojok kanan bawah
+            </p>
+        </div>
+        
+        <!-- Features -->
+        <div class="features" id="produk">
+            <div class="feature-card">
+                <div class="feature-icon">🛍️</div>
+                <h3>Produk Berkualitas</h3>
+                <p>Kami menyediakan berbagai produk berkualitas dengan harga terbaik</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">⚡</div>
+                <h3>Respon Cepat</h3>
+                <p>Owner langsung yang membalas chat, bukan robot atau CS</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">🔒</div>
+                <h3>Aman & Terpercaya</h3>
+                <p>Transaksi aman, privasi terjaga, chat terenkripsi</p>
+            </div>
+            <div class="feature-card">
+                <div class="feature-icon">📦</div>
+                <h3>Pengiriman Seluruh Indonesia</h3>
+                <p>Bekerjasama dengan berbagai jasa ekspedisi terpercaya</p>
+            </div>
+        </div>
+        
+        <!-- Contact Info -->
+        <div class="contact-info" id="kontak">
+            <h2>📞 Info Kontak & Chat</h2>
+            <div class="info-grid">
+                <div class="info-item">
+                    <span class="info-icon">📧</span>
+                    <span>tickets@toko-bongkar-online.p.tawk.email</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">🆔</span>
+                    <span>Property ID: 69a9ec73751b031c372cd8db</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">💬</span>
+                    <span>Live Chat 24/7 (dibalas owner)</span>
+                </div>
+                <div class="info-item">
+                    <span class="info-icon">📱</span>
+                    <span>Chat via widget pojok kanan bawah</span>
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Footer -->
+    <footer class="footer">
+        <p>© 2024 Toko Bongkar Online. All rights reserved.</p>
+        <p style="margin-top: 0.5rem; font-size: 0.8rem;">Website dengan Live Chat langsung ke owner</p>
+    </footer>
+    
+    <!-- Optional: Script tambahan untuk handling chat -->
+    <script>
+        // Fungsi untuk memastikan Tawk_API sudah siap
+        function initChat() {
+            if (typeof Tawk_API !== 'undefined') {
+                console.log('Tawk.to siap digunakan!');
+            } else {
+                setTimeout(initChat, 1000);
+            }
+        }
+        initChat();
+    </script>
+</body>
+</html>
